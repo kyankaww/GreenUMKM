@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Green UMKM</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #198754, #43c59e);
+            color: white;
+            padding: 80px 20px;
+            border-radius: 0 0 40px 40px;
+            text-align: center;
+        }
+
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .icon {
+            font-size: 24px;
+            background: #e9f7ef;
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+            color: #198754;
+        }
+
+        .status-box {
+            border-radius: 20px;
+            background: white;
+        }
+
+        .btn {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-success">
+        <div class="container">
+            <span class="navbar-brand fw-bold">Green UMKM</span>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 class="fw-bold">Dashboard Green UMKM</h1>
+        <p>Evaluasi keberlanjutan UMKM secara modern dan terukur</p>
+
+        <a href="form.html" class="btn btn-light text-success fw-bold mt-3">
+            Isi Indikator
+        </a>
+
+        <button onclick="resetData()" class="btn btn-danger mt-3">
+            Reset Data
+        </button>
+    </section>
+
+    <div class="container mt-5">
+
+
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-6">
+                <div class="status-box p-4 shadow text-center" id="statusBox"></div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="card card-custom p-4 shadow">
+                    <div class="icon mb-3">📊</div>
+                    <h5 class="fw-bold">Isi Data UMKM</h5>
+                    <p class="text-muted">Masukkan indikator untuk analisis Green Accounting</p>
+                    <a href="form.html" class="btn btn-success">Mulai</a>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card card-custom p-4 shadow">
+                    <div class="icon mb-3">📈</div>
+                    <h5 class="fw-bold">Lihat Hasil</h5>
+                    <p class="text-muted">Analisis skor dan rekomendasi UMKM</p>
+                    <button onclick="showModal()" class="btn btn-outline-success">Lihat</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalHasil">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="fw-bold">Hasil Evaluasi</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body" id="modalContent"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center mt-5 p-4 text-muted">
+        © 2026 Green UMKM
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const statusBox = document.getElementById("statusBox");
+        const skor = localStorage.getItem("skor");
+
+        if (skor) {
+            statusBox.innerHTML = `
+    <h6 class="text-muted">Skor Anda</h6>
+    <h1 class="fw-bold text-success">${skor}</h1>
+    <p class="mb-3">
+        ${skor >= 8 ? "Usaha Anda Telah Mencapai Tingkat Keberlanjutan yang Tinggi. Fokus Selanjutnya adalah Expansi dan Penguatan Nilai Bisnis Hijau"
+                    : skor >= 6 ? "Usaha Anda Pada Tahap Pengembangan Menuju Keberlanjutan. Optimalisasi dan Konsistensi Menjadi Kunci Peningkatan Kinerja Usaha Anda"
+                        : "Usaha Anda Berada Pada Tahap Awal Penerapan Green Accounting, Diperlukan Transformasi Menyeluruh Untuk Meningkatkan Efisiensi dan Keberlanjutan Usaha"}
+    </p>
+    <div class="progress my-3">
+        <div class="progress-bar bg-success" style="width:${skor * 10
+}%"></div>
+
+    </div>
+    <button onclick="showModal()" class="btn btn-success">Lihat Detail</button
+    
+
+    <div class="progress mt-3">
+      <div class="progress-bar bg-success" style="width:${skor * 10}%"></div>
+    </div>
+  `;
+        } else {
+            statusBox.innerHTML = `
+    <h5 class="fw-bold">Belum Ada Data</h5>
+    <p class="text-muted">Silakan isi indikator terlebih dahulu</p>
+    <a href="form.html" class="btn btn-success">Isi Sekarang</a>
+  `;
+        }
+
+        function showModal() {
+            let raw = localStorage.getItem("data");
+            if (!raw) return alert("Belum ada data!");
+
+            let data = JSON.parse(raw);
+
+            let saranEnv =
+                data.skor.env >= 8 ? "Usaha Anda Telah Menerapkan Praktik Ramah Lingkungan Secara Optimal, Pertahankan dan Terus Inovasi"
+                    : data.skor.env >= 6 ? "Usaha Anda Cukup Ramah Lingkungan, Pertahankan dan Tingkatkan Efisiensi Energi serta Pengelolaan Limbah"
+                        : "Dampak Lingungan Usaha Anda Masih Tinggi, Disarankan Melakukan Efisiensi Energi, Pengelolaan Limbah, dan Penggunaan Bahan Ramah Lingkungan";
+
+            let saranSocial =
+                data.skor.social >= 8 ? "Usaha Anda Telah Menunjukan Praktik Sosial yang Sangat Unggul dan Berkelanjutan, Pertahankan dan Terus Kembangkan Kesejahteraan Karyawan serta Hubungan dengan Komunitas"
+                    : data.skor.social >= 6 ? "Kondisi Sosial Udaha Anda Cukup Baik, Namun Masih Dapat Ditingkatkan Melalui Pengembangan SDM, Peningkatan Kesejahteraan Karyawan, dan Penerapan Praktik Kerja yang Adil"
+                        : "Aspek Sosial Usaha Anda Perlu Ditingkatkan Untuk Menjamin Kesejahteraan dan Keselamatan Kerja";
+
+            let saranEco =
+                data.skor.eco >= 8 ? "Kinerja Ekonomi Usaha Anda Sangat Baik dan Berkelanjutan"
+                    : data.skor.eco >= 6 ? "Kinerja Ekonomi Usaha Anda Cukup Stabil, Namun Masih Terdapat Peluang Peningkatan Efisiensi dan Profitabilitas Melalui Optimalisasi Biaya dan Pengelolaan Sumber Daya"
+                        : "Kinerja Ekonomi Usaha Anda Belum Efisien Perlu Optimalisasi Biaya dan Pengelolaan Sumber Daya";
+
+            let saranTotal =
+                data.skor.total >= 8 ? "Usaha Anda Telah Mencapai Tingkat Keberlanjutan yang Tinggi. Fokus Selanjutnya adalah Expansi dan Penguatan Nilai Bisnis Hijau"
+                    : data.skor.total >= 6 ? "Usaha Anda Pada Tahap Pengembangan Menuju Keberlanjutan. Optimalisasi dan Konsistensi Menjadi Kunci Peningkatan Kinerja Usaha Anda"
+                        : "Usaha Anda Berada Pada Tahap Awal Penerapan Green Accounting, Diperlukan Transformasi Menyeluruh Untuk Meningkatkan Efisiensi dan Keberlanjutan Usaha";
+
+            document.getElementById("modalContent").innerHTML = `
+            <div class="p-3 bg-light rounded-4">
+  <h6 class="fw-bold mb-2">Profil UMKM</h6>
+  <p class="mb-1"><b>Nama:</b> ${data.profil.nama}</p>
+  <p class="mb-1"><b>Jenis:</b> ${data.profil.jenis}</p>
+  <p class="mb-0"><b>Omzet:</b> ${data.profil.omzet}</p>
+  <p class="mb-0"><b>Jumlah Karyawan:</b> ${data.profil.karyawan}</p>
+</div>
+<hr>
+<div class="row g-4">
+
+  <div class="col-md-12">
+    <div class="p-4 rounded-4 shadow bg-light border-start border-5 border-success">
+      
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="fw-bold text-success mb-0">Environmental</h5>
+        <span class="badge bg-success">Lingkungan</span>
+      </div>
+
+      <h2 class="fw-bold mb-2">${data.skor.env}</h2>
+
+      <small class="text-muted d-block mb-2">
+        Hasil dari rata-rata: Listrik, Air, Limbah, Plastik, Transportasi
+      </small>
+
+      <p class="mb-0">${saranEnv}</p>
+    </div>
+  </div>
+
+  <div class="col-md-12">
+    <div class="p-4 rounded-4 shadow bg-light border-start border-5 border-primary">
+      
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="fw-bold text-primary mb-0">Social</h5>
+        <span class="badge bg-primary">Sosial</span>
+      </div>
+
+      <h2 class="fw-bold mb-2">${data.skor.social}</h2>
+
+      <small class="text-muted d-block mb-2">
+        Hasil dari: Upah Layak, Jam Kerja, K3, dan Keterlibatan Komunitas
+      </small>
+
+      <p class="mb-0">${saranSocial}</p>
+    </div>
+  </div>
+
+  <div class="col-md-12">
+    <div class="p-4 rounded-4 shadow bg-light border-start border-5 border-warning">
+      
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="fw-bold text-warning mb-0">Economic</h5>
+        <span class="badge bg-warning text-dark">Ekonomi</span>
+      </div>
+
+      <h2 class="fw-bold mb-2">${data.skor.eco}</h2>
+
+      <small class="text-muted d-block mb-2">
+        Hasil dari rata-rata: Efisiensi Energi dan Penghematan Biaya
+      </small>
+
+      <p class="mb-0">${saranEco}</p>
+    </div>
+  </div>
+
+  <div class="col-md-12">
+    <div class="p-4 rounded-4 shadow shadow bg-success text-white">
+      
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="fw-bold mb-0">Total Score</h5>
+        <span class="badge bg-light text-success">Final</span>
+      </div>
+
+      <h1 class="fw-bold mb-2">${data.skor.total}</h1>
+
+      <small class="d-block mb-2">
+        Gabungan skor: Environmental (40%) + Social (30%) + Economic (30%)
+      </small>
+
+      <p class="mb-0">${saranTotal}</p>
+    </div>
+  </div>
+
+</div>
+
+
+  `;
+
+            new bootstrap.Modal(document.getElementById("modalHasil")).show();
+        }
+
+        function resetData() {
+            localStorage.clear();
+            location.reload();
+        }
+    </script>
+
+</body>
+
+</html>
