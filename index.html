@@ -63,6 +63,10 @@
     <section class="hero">
         <h1 class="fw-bold">Dashboard Green UMKM</h1>
         <p>Evaluasi keberlanjutan UMKM secara modern dan terukur</p>
+        <p> Berdasarkan <b>UU No.32 Tahun 2009</b> tentang Perlindungan Lingkungan,
+            <b>POJK No.51 Tahun 2017</b> tentang Keuangan Berkelanjutan,
+            dan didukung standar <b>Global Reporting Initiative (GRI)</b>
+        </p>
 
         <a href="form.html" class="btn btn-light text-success fw-bold mt-3">
             Isi Indikator
@@ -131,39 +135,84 @@
         const skor = localStorage.getItem("skor");
 
         if (skor) {
+
+            let warnaBar = "";
+            let warnaText = "";
+            let warnaBtn = "";
+
+            if (skor <= 4) {
+                warnaBar = "bg-danger";
+                warnaText = "text-danger";
+                warnaBtn = "btn-danger";
+            } else if (skor <= 7) {
+                warnaBar = "bg-warning";
+                warnaText = "text-warning";
+                warnaBtn = "btn-warning";
+            } else {
+                warnaBar = "bg-success";
+                warnaText = "text-success";
+                warnaBtn = "btn-success";
+            }
+
             statusBox.innerHTML = `
     <h6 class="text-muted">Skor Anda</h6>
-    <h1 class="fw-bold text-success">${skor}</h1>
+
+    <h1 class="fw-bold ${warnaText}">${skor}</h1>
+
     <p class="mb-3">
-        ${skor >= 8 ? "Usaha Anda Telah Mencapai Tingkat Keberlanjutan yang Tinggi. Fokus Selanjutnya adalah Expansi dan Penguatan Nilai Bisnis Hijau"
-                    : skor >= 6 ? "Usaha Anda Pada Tahap Pengembangan Menuju Keberlanjutan. Optimalisasi dan Konsistensi Menjadi Kunci Peningkatan Kinerja Usaha Anda"
+      ${skor >= 7
+                    ? "Usaha Anda Telah Mencapai Tingkat Keberlanjutan yang Tinggi. Fokus Selanjutnya adalah Expansi dan Penguatan Nilai Bisnis Hijau"
+                    : skor >= 4
+                        ? "Usaha Anda Pada Tahap Pengembangan Menuju Keberlanjutan. Optimalisasi dan Konsistensi Menjadi Kunci Peningkatan Kinerja Usaha Anda"
                         : "Usaha Anda Berada Pada Tahap Awal Penerapan Green Accounting, Diperlukan Transformasi Menyeluruh Untuk Meningkatkan Efisiensi dan Keberlanjutan Usaha"}
     </p>
-    <div class="progress my-3">
-        <div class="progress-bar bg-success" style="width:${skor * 10
-}%"></div>
 
+    <div class="progress my-3" style="height: 12px;">
+      <div class="progress-bar ${warnaBar}" style="width:${skor * 10}%"></div>
     </div>
-    <button onclick="showModal()" class="btn btn-success">Lihat Detail</button
-    
 
-    <div class="progress mt-3">
-      <div class="progress-bar bg-success" style="width:${skor * 10}%"></div>
+      <div class="mb-3">
+    <small class="text-muted d-block mb-1">Keterangan Skor:</small>
+    <div class="d-flex justify-content-center gap-2 flex-wrap">
+      <span class="badge bg-danger">1 - 4 (Buruk)</span>
+      <span class="badge bg-warning text-dark">4 - 7 (Cukup)</span>
+      <span class="badge bg-success">7 - 10 (Baik)</span>
     </div>
+  </div>
+
+    <button onclick="showModal()" class="btn ${warnaBtn}">
+      Lihat Detail
+    </button>
   `;
+
         } else {
+
             statusBox.innerHTML = `
     <h5 class="fw-bold">Belum Ada Data</h5>
     <p class="text-muted">Silakan isi indikator terlebih dahulu</p>
     <a href="form.html" class="btn btn-success">Isi Sekarang</a>
   `;
+
         }
 
         function showModal() {
+
             let raw = localStorage.getItem("data");
             if (!raw) return alert("Belum ada data!");
 
             let data = JSON.parse(raw);
+
+            let warnaTotal = "";
+            let textTotal = "text-white";
+
+            if (data.skor.total <= 4) {
+                warnaTotal = "bg-danger";
+            } else if (data.skor.total <= 7) {
+                warnaTotal = "bg-warning";
+                textTotal = "text-dark";
+            } else {
+                warnaTotal = "bg-success";
+            }
 
             let saranEnv =
                 data.skor.env >= 8 ? "Usaha Anda Telah Menerapkan Praktik Ramah Lingkungan Secara Optimal, Pertahankan dan Terus Inovasi"
@@ -186,13 +235,24 @@
                         : "Usaha Anda Berada Pada Tahap Awal Penerapan Green Accounting, Diperlukan Transformasi Menyeluruh Untuk Meningkatkan Efisiensi dan Keberlanjutan Usaha";
 
             document.getElementById("modalContent").innerHTML = `
-            <div class="p-3 bg-light rounded-4">
+<div class="p-3 mb-3 rounded-4 border bg-white shadow-sm">
+  <h6 class="fw-bold mb-2">Keterangan Skor</h6>
+
+  <div class="d-flex flex-wrap gap-3">
+    <span class="badge bg-danger">1 - 4 (Buruk)</span>
+    <span class="badge bg-warning text-dark">4 - 7 (Cukup)</span>
+    <span class="badge bg-success">7 - 10 (Baik)</span>
+  </div>
+</div>
+
+<div class="p-3 bg-light rounded-4">
   <h6 class="fw-bold mb-2">Profil UMKM</h6>
   <p class="mb-1"><b>Nama:</b> ${data.profil.nama}</p>
   <p class="mb-1"><b>Jenis:</b> ${data.profil.jenis}</p>
   <p class="mb-0"><b>Omzet:</b> ${data.profil.omzet}</p>
   <p class="mb-0"><b>Jumlah Karyawan:</b> ${data.profil.karyawan}</p>
 </div>
+
 <hr>
 <div class="row g-4">
 
@@ -251,7 +311,7 @@
   </div>
 
   <div class="col-md-12">
-    <div class="p-4 rounded-4 shadow shadow bg-success text-white">
+    <div class="p-4 rounded-4 shadow shadow ${warnaTotal} ${textTotal}">
       
       <div class="d-flex justify-content-between align-items-center mb-2">
         <h5 class="fw-bold mb-0">Total Score</h5>
