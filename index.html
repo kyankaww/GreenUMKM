@@ -156,22 +156,6 @@
 
             statusBox.innerHTML = `
     <h6 class="text-muted">Skor Anda</h6>
-<<<<<<< HEAD
-=======
-    <h1 class="fw-bold text-success">${skor}</h1>
-    <p class="mb-3">
-        ${skor >= 8 ? "Usaha Anda Telah Mencapai Tingkat Keberlanjutan yang Tinggi. Fokus Selanjutnya adalah Expansi dan Penguatan Nilai Bisnis Hijau"
-                    : skor >= 6 ? "Usaha Anda Pada Tahap Pengembangan Menuju Keberlanjutan. Optimalisasi dan Konsistensi Menjadi Kunci Peningkatan Kinerja Usaha Anda"
-                        : "Usaha Anda Berada Pada Tahap Awal Penerapan Green Accounting, Diperlukan Transformasi Menyeluruh Untuk Meningkatkan Efisiensi dan Keberlanjutan Usaha"}
-    </p>
-    <div class="progress my-3">
-        <div class="progress-bar bg-success" style="width:${skor * 10
-}%"></div>
-
-    </div>
-    <button onclick="showModal()" class="btn btn-success">Lihat Detail</button
-    
->>>>>>> cbb2673 (test)
 
     <h1 class="fw-bold ${warnaText}">${skor}</h1>
 
@@ -251,7 +235,6 @@
                         : "Usaha Anda Berada Pada Tahap Awal Penerapan Green Accounting, Diperlukan Transformasi Menyeluruh Untuk Meningkatkan Efisiensi dan Keberlanjutan Usaha";
 
             document.getElementById("modalContent").innerHTML = `
-<<<<<<< HEAD
 <div class="p-3 mb-3 rounded-4 border bg-white shadow-sm">
   <h6 class="fw-bold mb-2">Keterangan Skor</h6>
 
@@ -273,18 +256,6 @@
 <hr>
 <div class="row g-4">
 
-=======
-            <div class="p-3 bg-light rounded-4">
-  <h6 class="fw-bold mb-2">Profil UMKM</h6>
-  <p class="mb-1"><b>Nama:</b> ${data.profil.nama}</p>
-  <p class="mb-1"><b>Jenis:</b> ${data.profil.jenis}</p>
-  <p class="mb-0"><b>Omzet:</b> ${data.profil.omzet}</p>
-  <p class="mb-0"><b>Jumlah Karyawan:</b> ${data.profil.karyawan}</p>
-</div>
-<hr>
-<div class="row g-4">
-
->>>>>>> cbb2673 (test)
   <div class="col-md-12">
     <div class="p-4 rounded-4 shadow bg-light border-start border-5 border-success">
       
@@ -340,11 +311,7 @@
   </div>
 
   <div class="col-md-12">
-<<<<<<< HEAD
     <div class="p-4 rounded-4 shadow shadow ${warnaTotal} ${textTotal}">
-=======
-    <div class="p-4 rounded-4 shadow shadow bg-success text-white">
->>>>>>> cbb2673 (test)
       
       <div class="d-flex justify-content-between align-items-center mb-2">
         <h5 class="fw-bold mb-0">Total Score</h5>
